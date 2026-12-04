@@ -272,10 +272,11 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 /* txn inline expand */
 .arr:after{transition:transform .18s}
 .tr.open .arr:after{transform:rotate(-90deg)}
-.tr.open{background:#E3F7EE!important}
-.trx{display:none;background:#F8FCFA;border-top:1px dashed var(--g-line);padding:6px 14px 12px}
+.tr.open{background:#DCEBFA!important}
+.trx{display:none;background:#EFF6FD;border-top:1px dashed #B9D4F0;padding:6px 14px 12px}
 .trx.on{display:block}
 .trx .kv{font-size:13px;padding:4px 0}
+.trx .tpr{display:block;text-align:right;font-size:12px;line-height:1.4;color:#B45309;max-width:200px}
 .trx .btn-o{height:36px;font-size:14px;margin-top:8px}
 /* bonus ratio */
 .pct{margin-left:6px;font-size:11px;font-weight:700;color:#7C3AED;background:#F3EEFF;border:1px solid #DDD0FF;border-radius:10px;padding:0 7px;line-height:18px}
@@ -360,10 +361,10 @@ const TODAY='2026-12-03';
 const OV=[ // funds: deposit/withdraw/bonus/angpao
  {d:'2026-12-03',t:'11:20',ty:'deposit',a:5000,bal:5891.58,no:'D01576932100077712345',ch:'GCash',act:{name:'充值返现活动',pct:20,max:300}},
  {d:'2026-12-03',t:'09:30',ty:'withdraw',a:200,bal:591.58,no:'W01576928870012345601',ch:'GCash',stt:'processing'},
- {d:'2026-12-02',t:'16:00',ty:'withdraw',a:100,bal:591.58,no:'W01576921004456790012',ch:'GCash',stt:'failed'},
- {d:'2026-12-02',t:'11:30',ty:'deposit',a:50,bal:591.58,no:'D01576913300871234501',ch:'GCash',stt:'cancel',act:{name:'充值返现活动',pct:20,max:300}},
+ {d:'2026-12-02',t:'16:00',ty:'withdraw',a:100,bal:591.58,no:'W01576921004456790012',ch:'GCash',stt:'failed',tp:{code:'GCASH-4012',msg:'Recipient account not verified (收款账户未实名)'}},
+ {d:'2026-12-02',t:'11:30',ty:'deposit',a:50,bal:591.58,no:'D01576913300871234501',ch:'GCash',stt:'cancel',tp:{code:'USER_CANCEL',msg:'User cancelled payment on GCash page (用户在支付页取消)'},act:{name:'充值返现活动',pct:20,max:300}},
  {d:'2026-12-02',t:'10:10',ty:'jackpot',a:88,bal:591.58,no:'J01576911870023456789',promo:'Jackpot Fishing 大奖'},
- {d:'2026-12-02',t:'08:00',ty:'deposit',a:100,bal:503.58,no:'D01576905432198765432',ch:'GCash',stt:'expired'},
+ {d:'2026-12-02',t:'08:00',ty:'deposit',a:100,bal:503.58,no:'D01576905432198765432',ch:'GCash',stt:'expired',tp:{code:'ORDER_TIMEOUT',msg:'Payment not completed within 30 minutes (30 分钟内未完成支付)'}},
  {d:'2026-11-28',t:'14:46',ty:'bonus',a:0.01,bal:465.98,no:'A01576247901292830720',promo:'返水活动',rule:{pct:0.5,base:2,baseLbl:'有效投注'}},
  {d:'2026-11-27',t:'20:05',ty:'deposit',a:20,bal:465.97,no:'D01576218035519042816',ch:'GCash'},
  {d:'2026-11-27',t:'20:01',ty:'deposit',a:20,bal:445.97,no:'D01576217008311263232',ch:'GCash'},
@@ -557,6 +558,7 @@ function detailRows(r){
   if(r.act){rows.push(['充值活动',`${r.act.name}`],['最高返现',`max ${r.act.max}`]);
     if(ok){const rb=rebate(r);rows.push(['返利金额',`<span class="win">+${fmt(rb)}</span>`],['到账合计',`<span class="win">+${fmt(r.a+rb)}</span>`])}}
   rows.push(['状态',stHtml(r).replace('class="st ','class="')]);
+  if(r.tp)rows.push(['三方返回 <span class="tag-n">新增</span>',`<span class="tpr">${r.tp.code}<br>${r.tp.msg}</span>`]);
   if(r.bet)rows.push(['关联注单 <span class="tag-n">新增</span>',`${r.bet.id}<span class="cp" data-copy="${r.bet.id}"></span>`]);
   return rows;
 }
