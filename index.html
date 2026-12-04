@@ -633,7 +633,7 @@ function renderBets(root,s){
     const w=list.reduce((a,b)=>a+b.pay-b.bet,0);
     const gb=list.reduce((x,y)=>x+y.bet,0),gp=list.reduce((x,y)=>x+y.pay,0);
     h+=`<div class="bdh"><b>${dlabel(d)}</b><span>${list.length} 笔 · <span class="${cls(w)}" style="font-weight:700">${sign(w)}</span></span></div><div class="bgrp"><div class="bgh"><span class="c1">时间</span><span class="c2">游戏</span><span class="c3">投注额</span><span class="c4">派彩</span><span class="c5">详情</span></div>`;
-    list.forEach(b=>{const w=b.pay-b.bet;h+=`<div class="bit" data-id="${b.id}"><span class="c1">${b.bt}</span><div class="c2">${gicon(b.k,26)}<div class="t"><b>${b.g}</b><span>${b.v} · ${b.c}</span></div></div><span class="c3">${fmt(b.bet)}</span><span class="c4 ${cls(w)}">${fmt(b.pay)}</span><span class="c5">查看</span></div>`});
+    list.forEach(b=>{const w=b.pay-b.bet;h+=`<div class="bit" data-id="${b.id}"><span class="c1">${b.bt.slice(0,5)}</span><div class="c2">${gicon(b.k,26)}<div class="t"><b>${b.g}</b><span>${b.v} · ${b.c}</span></div></div><span class="c3">${fmt(b.bet)}</span><span class="c4 ${cls(w)}">${fmt(b.pay)}</span><span class="c5">查看</span></div>`});
     h+=`<div class="bgh tot"><span class="c1"></span><span class="c2">合计</span><span class="c3">${fmt(gb)}</span><span class="c4 ${cls(w)}">${fmt(gp)}</span><span class="c5"></span></div>`;
     h+='</div>';
   });
