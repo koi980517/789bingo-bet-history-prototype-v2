@@ -295,7 +295,7 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 <!-- ================= 个人中心（原设计，仅翻译为中文） ================= -->
 <section class="screen on" id="account">
   <div class="sb"><span>12:35</span><span class="r"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i><span class="bat"></span></span></div>
-  <div class="acimg acmain"><div class="hs" style="left:3.06%;top:26.23%;width:30.36%;height:12.19%" data-go="overview"><div class="rlb">总览（账变记录）</div></div><div class="hs" style="left:34.69%;top:26.23%;width:30.36%;height:12.19%" data-go="txn"></div><div class="hs" style="left:66.07%;top:26.23%;width:30.61%;height:12.19%" data-go="bets"></div><div class="hs" style="left:6.12%;top:19.33%;width:42.35%;height:4.56%" data-toast="充值页面不在本次原型范围内"></div><div class="hs" style="left:51.02%;top:19.33%;width:42.35%;height:4.56%" data-toast="提现页面不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:40.64%;width:93.88%;height:5.91%" data-toast="奖励页不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:46.55%;width:93.88%;height:5.91%" data-toast="实名认证页不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:52.46%;width:93.88%;height:5.91%" data-toast="账户安全页不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:58.37%;width:93.88%;height:5.91%" data-toast="等级中心不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:64.29%;width:93.88%;height:5.91%" data-toast="投注限额页不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:70.20%;width:93.88%;height:5.91%" data-toast="App 下载不在本次原型范围内"></div><div class="hs" style="left:35.71%;top:97.04%;width:28.06%;height:3.20%" data-toast="关于与法律不在本次原型范围内"></div></div>
+  <div class="acimg acmain"><div class="hs" style="left:3.06%;top:26.23%;width:30.36%;height:12.19%" data-go="overview"><div class="rlb">总览（账变记录）</div></div><div class="hs" style="left:34.69%;top:26.23%;width:30.36%;height:12.19%" data-go="txn"><div class="rlb">游戏流水</div></div><div class="hs" style="left:66.07%;top:26.23%;width:30.61%;height:12.19%" data-go="bets"></div><div class="hs" style="left:6.12%;top:19.33%;width:42.35%;height:4.56%" data-toast="充值页面不在本次原型范围内"></div><div class="hs" style="left:51.02%;top:19.33%;width:42.35%;height:4.56%" data-toast="提现页面不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:40.64%;width:93.88%;height:5.91%" data-toast="奖励页不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:46.55%;width:93.88%;height:5.91%" data-toast="实名认证页不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:52.46%;width:93.88%;height:5.91%" data-toast="账户安全页不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:58.37%;width:93.88%;height:5.91%" data-toast="等级中心不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:64.29%;width:93.88%;height:5.91%" data-toast="投注限额页不在本次原型范围内"></div><div class="hs" style="left:3.06%;top:70.20%;width:93.88%;height:5.91%" data-toast="App 下载不在本次原型范围内"></div><div class="hs" style="left:35.71%;top:97.04%;width:28.06%;height:3.20%" data-toast="关于与法律不在本次原型范围内"></div></div>
   <div class="acimg actab"></div>
 </section>
 
@@ -313,7 +313,7 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 <!-- ================= 交易记录 ================= -->
 <section class="screen" id="txn">
   <div class="sb"><span>12:35</span><span class="r"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i><span class="bat"></span></span></div>
-  <div class="nav"><span class="bk" data-back></span>交易记录</div>
+  <div class="nav"><span class="bk" data-back></span>游戏流水</div>
   <div class="body">
     <div class="ipt" data-cal="txn"><span class="rng"></span><span class="cal-ic"></span></div>
     <div class="sel-wrap" data-sel="txn"><div class="sel"><span class="sv"></span><span class="ch"></span></div><div class="dd"></div></div>
@@ -418,6 +418,12 @@ BETS.sort((x,y)=>(y.d+y.bt).localeCompare(x.d+x.bt));
 // 全部账变 = 资金/账户记录 + 每注一条「游戏输赢」
 const GAME=BETS.map(b=>({d:b.d,t:b.st.slice(0,5),sec:b.st,ty:'game',a:+(b.pay-b.bet).toFixed(2),bal:b.after,no:'GW'+b.id.slice(-12),bet:b}));
 const ALL=[...OV,...GAME];
+// 游戏流水：每笔注单拆为「投注」一条；有派彩（>0）再加「派彩」一条，输掉没有派彩
+const GL=[];BETS.forEach(b=>{
+  GL.push({d:b.d,t:b.bt,ty:'gbet',a:-b.bet,before:b.before,after:+(b.before-b.bet).toFixed(2),no:'GB'+b.id.slice(-12),bet:b});
+  if(b.pay>0)GL.push({d:b.d,t:b.st,ty:'gpay',a:b.pay,before:+(b.before-b.bet).toFixed(2),after:b.after,no:'GP'+b.id.slice(-12),bet:b});
+});
+GL.sort((x,y)=>(y.d+y.t).localeCompare(x.d+x.t)||(x.ty==='gpay'?-1:1));
 ALL.sort((x,y)=>(y.d+(y.sec||y.t+':59')).localeCompare(x.d+(x.sec||x.t+':59')));
 const TYPE_CN={all:'全部',deposit:'充值',withdraw:'提现',jackpot:'大奖',promo:'活动奖励',bonus:'活动奖励',angpao:'红包',game:'游戏输赢',other:'其他',kyc:'实名认证',fund:'资金与账户'};
 const STL={all:'全部',success:'成功',failed:'失败',processing:'处理中',cancel:'已取消',expired:'已过期',verifying:'验证中',verified:'已验证'};
@@ -425,18 +431,19 @@ const stOf=r=>r.stt||'success', isOK=r=>stOf(r)==='success';
 const OVT=r=>r.ty==='bonus'?'promo':r.ty==='angpao'?'other':r.ty;
 const actHtml=r=>r.act&&r.ty==='deposit'?`<small class="act"><i>+${r.act.pct}%</i></small>`:'';
 const stHtml=r=>`<span class="st s-${stOf(r)}">${STL[stOf(r)]}</span>`;
+const GLT={all:'全部',gbet:'投注',gpay:'派彩'};
 const PLAT=['JILI','OMNIPLAY','FC Gaming','EVO','SA Gaming','PlayStar Gaming','JDB Gaming','CQ9 Gaming','YGR','PG','POP'];
 
 /* ---------------- state ---------------- */
 const S={
   overview:{from:'2026-11-27',to:TODAY,min:'2026-11-03',f:'all',st:'all'},
-  txn:{from:'2026-11-27',to:TODAY,min:'2026-11-27',f:'all',st:'all'},
+  txn:{from:'2026-11-27',to:TODAY,min:'2026-11-03',f:'all',v:'all'},
   bets:{from:'2026-11-27',to:TODAY,min:'2026-11-03',f:'all'},
 };
 // 筛选面板配置（参考竞品：类型 + 状态，重置 / 应用）
 const FC={
   overview:[{k:'f',t:'交易类型',o:['all','deposit','withdraw','jackpot','promo','game','other'],l:v=>TYPE_CN[v]},{k:'st',t:'状态',o:['all','success','failed','processing','cancel','expired'],l:v=>STL[v]}],
-  txn:[{k:'f',t:'账户动态类型',o:['all','fund'],l:v=>TYPE_CN[v]},{k:'st',t:'状态',o:['all','success','failed','processing','verifying','verified'],l:v=>STL[v]}],
+  txn:[{k:'f',t:'流水类型',o:['all','gbet','gpay'],l:v=>GLT[v]},{k:'v',t:'游戏厂家',o:['all',...PLAT],l:v=>v==='all'?'全部':v}],
   bets:[{k:'f',t:'游戏厂家',o:['all',...PLAT],l:v=>v==='all'?'全部':v}]
 };
 
@@ -523,19 +530,20 @@ function renderOV(root,s){
 }
 /* ---------------- 交易记录：资金与账户（含状态） ---------------- */
 function renderTX(root,s){
-  const rows=ALL.filter(r=>r.ty!=='game'&&inRange(r.d,s)&&(s.f==='all'||s.f==='fund')&&(s.st==='all'||stOf(r)===s.st));
-  const t=sums(rows);
-  let h=`<div class="rsum"><div>充值<b>${fmtK(t.dep)}</b></div><div>提现<b>${fmtK(t.wd)}</b></div><div>奖励<b>${fmtK(t.rew)}</b></div></div>`;
+  const rows=GL.filter(r=>inRange(r.d,s)&&(s.f==='all'||r.ty===s.f)&&(s.v==='all'||r.bet.v===s.v));
+  const tb=rows.filter(r=>r.ty==='gbet').reduce((x,r)=>x-r.a,0),tp=rows.filter(r=>r.ty==='gpay').reduce((x,r)=>x+r.a,0);
+  let h=`<div class="rsum"><div>投注<b>${fmtK(+tb.toFixed(2))}</b></div><div>派彩<b>${fmtK(+tp.toFixed(2))}</b></div><div>笔数<b>${rows.length}</b></div></div>`;
   if(!rows.length)h+='<div class="empty-list">暂无记录</div>';
   groupBy(rows).forEach(([d,list])=>{
-    h+=`<div class="dt">${dlabel(d)}</div><div class="tb"><div class="tr th"><span style="width:14%">时间</span><span style="width:17%">类型</span><span style="width:17%">金额</span><span style="width:32%">余额变化</span><span style="width:20%">状态</span></div>`;
-    list.forEach(r=>{const a=amt(r),ok=isOK(r),kyc=r.ty==='kyc';h+=`<div class="tr" data-i="${ALL.indexOf(r)}"><span style="width:14%">${r.t}</span><span style="width:17%" class="tcol">${TYPE_CN[r.ty]}${r.act&&r.ty==='deposit'?actHtml(r):r.ty==='jackpot'?'<small>Jackpot</small>':r.promo&&r.ty!=='game'?`<small>${r.promo}</small>`:r.ch?`<small>${r.ch}</small>`:''}</span><span style="width:17%" class="${kyc||!ok?'zero':cls(a)}">${kyc?'—':signK(a)}</span><span style="width:32%" class="bal">${balHtml(r)}</span><span style="width:20%" class="st s-${stOf(r)}">${STL[stOf(r)]}</span></div>`});
+    h+=`<div class="dt">${dlabel(d)}</div><div class="tb"><div class="tr th"><span style="width:16%">时间</span><span style="width:24%">类型</span><span style="width:16%">金额</span><span style="width:28%">余额变化</span><span style="width:16%">详情</span></div>`;
+    list.forEach(r=>{h+=`<div class="tr" data-g="${GL.indexOf(r)}"><span style="width:16%">${r.t.slice(0,5)}</span><span style="width:24%" class="tcol">${GLT[r.ty]}<small>${r.bet.g}</small></span><span style="width:16%" class="${cls(r.a)}">${signK(r.a)}</span><span style="width:28%" class="bal"><small>${fmtK(r.before)}</small><i>→</i><b class="${cls(r.a)}">${fmtK(r.after)}</b></span><span style="width:16%" class="st s-success"></span></div>`});
     h+='</div>';
   });
   if(rows.length)h+='<div class="end">没有更多数据</div>';
   $('.list',root).innerHTML=h;
   bindRows(root);
 }
+function glDetail(r){return [['流水号',`${r.no}<span class="cp" data-copy="${r.no}"></span>`],['时间',`${r.d.replace(/-/g,'/')} ${r.t}`],['游戏',`${r.bet.g} · ${r.bet.v}`],['类型',GLT[r.ty]],['金额',`<span class="${cls(r.a)}">${sign(r.a)}</span>`],['余额',`${fmt(r.before)} → ${fmt(r.after)}`],['关联注单',`${r.bet.id}<span class="cp" data-copy="${r.bet.id}"></span>`]]}
 /* ---------------- detail modal (overview / txn) ---------------- */
 function detailRows(r){
   const ok=isOK(r),a=amt(r),kyc=r.ty==='kyc';
@@ -554,10 +562,10 @@ function detailRows(r){
 }
 /* ---------------- 抽屉式详情（点击行向下展开，箭头转向下） ---------------- */
 function bindRows(root){
-  $$('.tb',root).forEach(tb=>$$('.tr[data-i]',tb).forEach((row,k)=>{
+  $$('.tb',root).forEach(tb=>$$('.tr[data-i],.tr[data-g]',tb).forEach((row,k)=>{
     if(k%2)row.classList.add('alt');
-    const r=ALL[+row.dataset.i];
-    row.insertAdjacentHTML('afterend',`<div class="trx">${detailRows(r).map(([a,v])=>`<div class="kv"><span>${a}</span><b>${v}</b></div>`).join('')}${r.bet?'<div class="btn-o" data-tobet>查看注单详情</div>':''}</div>`);
+    const g=row.dataset.g!=null,r=g?GL[+row.dataset.g]:ALL[+row.dataset.i];
+    row.insertAdjacentHTML('afterend',`<div class="trx">${(g?glDetail(r):detailRows(r)).map(([a,v])=>`<div class="kv"><span>${a}</span><b>${v}</b></div>`).join('')}${r.bet?'<div class="btn-o" data-tobet>查看注单详情</div>':''}</div>`);
     const x=row.nextElementSibling;
     row.onclick=()=>{row.classList.toggle('open');x.classList.toggle('on')};
     $$('[data-copy]',x).forEach(c=>c.onclick=ev=>{ev.stopPropagation();copy(c.dataset.copy)});
