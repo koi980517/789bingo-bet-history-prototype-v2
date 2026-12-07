@@ -166,21 +166,21 @@ body{background:#1F2329;display:flex;align-items:center;justify-content:center;h
 .bsum{margin-top:12px;background:#F4777B;color:#fff;border-radius:14px;padding:13px 16px 12px}
 .bsum .l{font-size:12px;opacity:.9}.bsum .v{font-size:28px;font-weight:800;margin:1px 0 8px}
 .bsum .row{display:flex;gap:24px;font-size:12px;opacity:.95}.bsum .row b{display:block;font-size:15px;margin-top:1px}
-.bdh{display:flex;justify-content:space-between;align-items:baseline;padding:16px 4px 8px;font-size:13px;color:var(--muted)}
-.bdh b{font-size:15px;color:var(--txt)}
+.bdh{display:flex;justify-content:space-between;align-items:baseline;padding:16px 4px 8px;font-size:14.5px;color:var(--muted)}
+.bdh b{font-size:17px;color:var(--txt)}
 .bgrp{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 /* v2: 表格式列表 时间 | 游戏 | 投注 | 派彩 */
 .bgh,.bit{display:flex;align-items:center;gap:3px;padding:0 8px}
-.bgh .c1,.bit .c1{width:48px;flex:none}.bgh .c3,.bit .c3{width:50px;flex:none;text-align:right}.bgh .c4,.bit .c4{width:54px;flex:none;text-align:right}.bgh .c5,.bit .c5{width:32px;flex:none;text-align:right}.bit .c5{font-size:12px;font-weight:600;color:var(--g-d)}.bgh .c2,.bit .c2{flex:1;min-width:0}
-.bgh{height:34px;background:#F7F8F9;font-size:11px;color:var(--muted);font-weight:600}
-.bgh.tot{height:38px;background:var(--g-bg);color:var(--txt);font-size:12.5px;font-weight:700;border-top:1px solid var(--line)}
-.bgh.tot .c2{font-size:13px}
-.bit{min-height:52px;padding-top:8px;padding-bottom:8px;border-top:1px solid var(--line);cursor:pointer}
+.bgh .c1,.bit .c1{width:50px;flex:none}.bgh .c3,.bit .c3{width:56px;flex:none;text-align:right}.bgh .c4,.bit .c4{width:60px;flex:none;text-align:right}.bgh .c5,.bit .c5{width:36px;flex:none;text-align:right}.bit .c5{font-size:13.5px;font-weight:600;color:var(--g-d)}.bgh .c2,.bit .c2{flex:1;min-width:0}
+.bgh{height:36px;background:#F7F8F9;font-size:12.5px;color:var(--muted);font-weight:600}
+.bgh.tot{height:42px;background:var(--g-bg);color:var(--txt);font-size:14.5px;font-weight:700;border-top:1px solid var(--line)}
+.bgh.tot .c2{font-size:14.5px}
+.bit{min-height:58px;padding-top:8px;padding-bottom:8px;border-top:1px solid var(--line);cursor:pointer}
 .bit:active{background:var(--g-bg)}
-.bit .c1{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bit .c1{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bit .c2{display:flex;align-items:center;gap:6px}
-.bit .t{min-width:0}.bit .t b{display:block;font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bit .t span{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bit .c3{font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums}.bit .c4{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.bit .t{min-width:0}.bit .t b{display:block;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bit .t span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bit .c3{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}.bit .c4{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 .gi{border-radius:22%;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;font-weight:900}
 /* v2: 个人中心「总览」入口标签覆盖（原图文字为「总览」） */
 .hs .rlb{position:absolute;left:12%;top:72.5%;width:76%;height:15%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#E03A1B 0,#C32413 55%,#AC1116 100%);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:0;white-space:nowrap;text-shadow:0 1px 1px rgba(80,0,0,.45);pointer-events:none;border-radius:2px}
@@ -677,7 +677,7 @@ function renderBets(root,s){
     const w=list.reduce((a,b)=>a+b.pay-b.bet,0);
     const gb=list.reduce((x,y)=>x+y.bet,0),gp=list.reduce((x,y)=>x+y.pay,0);
     h+=`<div class="bdh"><b>${dlabel(d)}</b><span>${list.length} 笔 · <span class="${cls(w)}" style="font-weight:700">${sign(w)}</span></span></div><div class="bgrp"><div class="bgh"><span class="c1">时间</span><span class="c2">游戏</span><span class="c3">投注额</span><span class="c4">派彩</span><span class="c5">详情</span></div>`;
-    list.forEach(b=>{const w=b.pay-b.bet;h+=`<div class="bit" data-id="${b.id}"><span class="c1">${b.bt.slice(0,5)}</span><div class="c2">${gicon(b.k,26)}<div class="t"><b>${b.g}</b><span>${b.v} · ${b.c}</span></div></div><span class="c3">${fmt(b.bet)}</span><span class="c4 ${cls(w)}">${fmt(b.pay)}</span><span class="c5">查看</span></div>`});
+    list.forEach(b=>{const w=b.pay-b.bet;h+=`<div class="bit" data-id="${b.id}"><span class="c1">${b.bt.slice(0,5)}</span><div class="c2">${gicon(b.k,30)}<div class="t"><b>${b.g}</b><span>${b.v} · ${b.c}</span></div></div><span class="c3">${fmt(b.bet)}</span><span class="c4 ${cls(w)}">${fmt(b.pay)}</span><span class="c5">查看</span></div>`});
     h+=`<div class="bgh tot"><span class="c1"></span><span class="c2">合计</span><span class="c3">${fmt(gb)}</span><span class="c4 ${cls(w)}">${fmt(gp)}</span><span class="c5"></span></div>`;
     h+='</div>';
   });
