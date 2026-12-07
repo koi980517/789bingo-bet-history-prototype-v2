@@ -363,7 +363,7 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 <!-- ================= 注单详情 ================= -->
 <section class="screen" id="betdetail">
   <div class="sb"><span>12:35</span><span class="r"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i><span class="bat"></span></span></div>
-  <div class="nav" style="background:#F3F5F6;border:none"><span class="bk" data-back></span>注单详情<span class="shr" id="shareBtn"><span class="tag-n">新增</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4B5157" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/></svg></span></div>
+  <div class="nav" style="background:#F3F5F6;border:none"><span class="bk" data-back></span>注单详情<span class="shr" id="shareBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4B5157" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/></svg></span></div>
   <div class="dbody"></div>
   <div class="cta" id="playAgain">再玩一次</div>
 </section>
@@ -521,7 +521,7 @@ function openFilter(id){
   const s=S[id],cfg=FC[id],d={};cfg.forEach(g=>d[g.k]=s[g.k]);
   const m=$('#mask');
   const draw=()=>{
-    m.innerHTML=`<div class="fsheet"><div class="hd">筛选<span class="tag-n">新增</span><span class="x"></span></div><div class="fb">${cfg.map(g=>`<h5>${g.t}</h5><div class="fcs">${g.o.map(v=>`<span class="fc${d[g.k]===v?' on':''}" data-k="${g.k}" data-v="${v}">${g.l(v)}</span>`).join('')}</div>`).join('')}</div>
+    m.innerHTML=`<div class="fsheet"><div class="hd">筛选<span class="x"></span></div><div class="fb">${cfg.map(g=>`<h5>${g.t}</h5><div class="fcs">${g.o.map(v=>`<span class="fc${d[g.k]===v?' on':''}" data-k="${g.k}" data-v="${v}">${g.l(v)}</span>`).join('')}</div>`).join('')}</div>
     <div class="fbtns"><div class="btn-o" id="fRst">重置</div><button class="btn-g" id="fOk">应用</button></div></div>`;
     $('.x',m).onclick=closeModal;
     $$('.fc',m).forEach(c=>c.onclick=()=>{d[c.dataset.k]=c.dataset.v;draw()});
@@ -596,12 +596,12 @@ function detailRows(r){
   else if(r.ch)rows.push(['渠道',r.ch]);
   rows.push(['类型',TYPE_CN[r.ty]]);
   if(!kyc){const rule=r.rule,isPct=r.ty==='bonus'&&rule&&rule.pct!=null;
-    rows.push([isPct||r.act?'金额 <span class="tag-n">新增</span>':'金额',`<span class="${ok?cls(a):'zero'}">${sign(a)}</span>${isPct?`<span class="pct">${rule.pct}%</span>`:''}${r.act?`<span class="pct">+${r.act.pct}%</span>`:''}`],['余额',(x=>x.d?`${fmt(x.b)} <span style="color:var(--muted)">→</span> <span class="${cls(x.d)}">${fmt(x.a)}</span>`:fmt(x.a))(balOf(r))])}
+    rows.push([isPct||r.act?'金额':'金额',`<span class="${ok?cls(a):'zero'}">${sign(a)}</span>${isPct?`<span class="pct">${rule.pct}%</span>`:''}${r.act?`<span class="pct">+${r.act.pct}%</span>`:''}`],['余额',(x=>x.d?`${fmt(x.b)} <span style="color:var(--muted)">→</span> <span class="${cls(x.d)}">${fmt(x.a)}</span>`:fmt(x.a))(balOf(r))])}
   if(r.act){rows.push(['充值活动',`${r.act.name}`],['最高返现',`max ${r.act.max}`]);
     if(ok){const rb=rebate(r);rows.push(['返利金额',`<span class="win">+${fmt(rb)}</span>`],['到账合计',`<span class="win">+${fmt(r.a+rb)}</span>`])}}
   rows.push(['状态',stHtml(r).replace('class="st ','class="')]);
-  if(r.tp)rows.push(['三方返回 <span class="tag-n">新增</span>',`<span class="tpr">${r.tp.code}<br>${r.tp.msg}</span>`]);
-  if(r.bet)rows.push(['关联注单 <span class="tag-n">新增</span>',`${r.bet.id}<span class="cp" data-copy="${r.bet.id}"></span>`]);
+  if(r.tp)rows.push(['三方返回',`<span class="tpr">${r.tp.code}<br>${r.tp.msg}</span>`]);
+  if(r.bet)rows.push(['关联注单',`${r.bet.id}<span class="cp" data-copy="${r.bet.id}"></span>`]);
   return rows;
 }
 /* ---------------- 抽屉式详情（点击行向下展开，箭头转向下） ---------------- */
