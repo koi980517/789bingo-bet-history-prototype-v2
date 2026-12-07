@@ -532,6 +532,17 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 #dlwin .hs{position:absolute}
 #dlwin .stg:after{content:'';left:0;right:0;bottom:0;height:16px;background:linear-gradient(180deg,rgba(60,27,134,0),#3C1B86)}#dlwin .wft{height:140px;margin-top:-1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(180deg,#3C1B86 0,#34177A 60%,#2A1067 100%)}
 #dlwin .wft b{font-size:15px;font-style:italic;font-weight:800;color:#fff}#dlwin .wft span{font-size:12px;color:#D9C8FF;letter-spacing:.5px}
+/* 游戏流水：状态 */
+.gtc{flex-direction:column;align-items:center;gap:3px;width:62px}
+.gst{font-style:normal;font-size:10.5px;font-weight:700;border-radius:8px;padding:0 6px;line-height:15px;white-space:nowrap}
+.gst.g-success{color:#00A868;background:#E3F7EE}.gst.g-failed{color:#E5484D;background:#FDECEC}.gst.g-processing{color:#E58A00;background:#FFF1DC}
+.gsv{font-weight:700}.gsv.g-success{color:#00A868}.gsv.g-failed{color:#E5484D}.gsv.g-processing{color:#E58A00}
+.ga b.zero{color:#8A9199}
+/* 修复：日期胶囊图标被挤压遮挡 */
+.ipt .cal-ic{flex:none;width:20px;min-width:20px;height:19px;box-sizing:border-box}
+.ipt .rng{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#overview .ipt,#txn .ipt,#bets .ipt{flex:1.45 1 0;min-width:0}
+@media (max-width:400px){#overview .ipt,#txn .ipt,#bets .ipt{flex:1.8 1 0;font-size:12px;padding:0 9px;gap:5px}#overview .ipt:after,#txn .ipt:after,#bets .ipt:after{display:none}#overview .sel,#txn .sel,#bets .sel{padding:0 10px;gap:5px}#overview .sel:after,#txn .sel:after,#bets .sel:after{display:none}}#overview .sel .sv,#txn .sel .sv,#bets .sel .sv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -680,6 +691,12 @@ const GL=[];BETS.forEach(b=>{
   if(b.pay>0)GL.push({d:b.d,t:b.st,ty:'gpay',a:b.pay,before:+(b.before-b.bet).toFixed(2),after:b.after,no:'GP'+b.id.slice(-12),bet:b});
 });
 GL.sort((x,y)=>(y.d+y.t).localeCompare(x.d+x.t)||(x.ty==='gpay'?-1:1));
+// 演示状态：成功 / 失败 / 等待游戏方返回结果
+const GLS={success:'成功',failed:'失败',processing:'等待游戏方返回结果'},GLSS={success:'成功',failed:'失败',processing:'等待结果'};
+GL.forEach(r=>r.stt='success');
+(()=>{const f=GL.filter(r=>r.ty==='gbet'&&r.bet.g==='Sic Bo');if(f[0]){f[0].stt='failed';f[0].a=0;f[0].after=f[0].before}
+ const p=GL.filter(r=>r.ty==='gpay');if(p[p.length-1]){const q=p[p.length-1];q.stt='processing'}})();
+const glst=r=>r.stt||'success';
 ALL.sort((x,y)=>(y.d+(y.sec||y.t+':59')).localeCompare(x.d+(x.sec||x.t+':59')));
 const TYPE_CN={all:'全部',deposit:'充值',withdraw:'提现',jackpot:'大奖',promo:'活动奖励',bonus:'活动奖励',angpao:'红包',game:'游戏输赢',other:'其他',kyc:'实名认证',fund:'资金与账户'};
 const STL={all:'全部',success:'成功',failed:'失败',processing:'处理中',cancel:'已取消',expired:'已过期',verifying:'验证中',verified:'已验证'};
@@ -693,13 +710,13 @@ const PLAT=['JILI','OMNIPLAY','FC Gaming','EVO','SA Gaming','PlayStar Gaming','J
 /* ---------------- state ---------------- */
 const S={
   overview:{from:'2026-11-27',to:TODAY,min:'2026-11-03',f:'all',st:'all'},
-  txn:{from:'2026-11-27',to:TODAY,min:'2026-11-03',f:'all',v:'all'},
+  txn:{from:'2026-11-27',to:TODAY,min:'2026-11-03',f:'all',v:'all',st:'all'},
   bets:{from:'2026-11-27',to:TODAY,min:'2026-11-03',f:'all'},
 };
 // 筛选面板配置（参考竞品：类型 + 状态，重置 / 应用）
 const FC={
   overview:[{k:'f',t:'交易类型',o:['all','deposit','withdraw','jackpot','promo','game','other'],l:v=>TYPE_CN[v]},{k:'st',t:'状态',o:['all','success','failed','processing','cancel','expired'],l:v=>STL[v]}],
-  txn:[{k:'f',t:'流水类型',o:['all','gbet','gpay'],l:v=>GLT[v]},{k:'v',t:'游戏厂家',o:['all',...PLAT],l:v=>v==='all'?'全部':v}],
+  txn:[{k:'f',t:'流水类型',o:['all','gbet','gpay'],l:v=>GLT[v]},{k:'st',t:'状态',o:['all','success','failed','processing'],l:v=>v==='all'?'全部':GLS[v]},{k:'v',t:'游戏厂家',o:['all',...PLAT],l:v=>v==='all'?'全部':v}],
   bets:[{k:'f',t:'游戏厂家',o:['all',...PLAT],l:v=>v==='all'?'全部':v}]
 };
 
@@ -803,21 +820,21 @@ function renderOV(root,s){
 const OIC={deposit:'充',withdraw:'提',bonus:'奖',angpao:'包',jackpot:'彩'};
 /* ---------------- 交易记录：资金与账户（含状态） ---------------- */
 function renderTX(root,s){
-  const rows=GL.filter(r=>inRange(r.d,s)&&(s.f==='all'||r.ty===s.f)&&(s.v==='all'||r.bet.v===s.v));
+  const rows=GL.filter(r=>inRange(r.d,s)&&(s.f==='all'||r.ty===s.f)&&(s.v==='all'||r.bet.v===s.v)&&(s.st==='all'||glst(r)===s.st));
   const tb=+rows.filter(r=>r.ty==='gbet').reduce((x,r)=>x-r.a,0).toFixed(2),tp=+rows.filter(r=>r.ty==='gpay').reduce((x,r)=>x+r.a,0).toFixed(2),net=+(tp-tb).toFixed(2);
   let h='';
   if(!rows.length)h+='<div class="empty-list">暂无记录</div>';
   groupBy(rows).forEach(([d,list])=>{
-    const db=+list.filter(r=>r.ty==='gbet').reduce((x,r)=>x-r.a,0).toFixed(2),dp=+list.filter(r=>r.ty==='gpay').reduce((x,r)=>x+r.a,0).toFixed(2);
+    const db=+list.filter(r=>r.ty==='gbet'&&glst(r)==='success').reduce((x,r)=>x-r.a,0).toFixed(2),dp=+list.filter(r=>r.ty==='gpay'&&glst(r)==='success').reduce((x,r)=>x+r.a,0).toFixed(2);
     h+=`<div class="dt gld">${dlabel(d)}<span>${list.length} 条 · 投注 ${fmtK(db)} · 派彩 ${fmtK(dp)}</span></div><div class="tb glb">`;
-    list.forEach(r=>{const bet=r.ty==='gbet';h+=`<div class="tr gli" data-g="${GL.indexOf(r)}">${gicon(r.bet.k,38)}<div class="gm"><b>${r.bet.g}</b><small>${r.bet.v} · ${r.t.slice(0,5)}</small></div><div class="gtc"><em class="gt ${bet?'tb2':'tp2'}">${GLT[r.ty]}</em></div><div class="ga"><b class="${cls(r.a)}">${signK(r.a)}</b><small>${fmtK(r.before)} → ${fmtK(r.after)}</small></div><i class="chev"></i></div>`});
+    list.forEach(r=>{const bet=r.ty==='gbet';h+=`<div class="tr gli" data-g="${GL.indexOf(r)}">${gicon(r.bet.k,38)}<div class="gm"><b>${r.bet.g}</b><small>${r.bet.v} · ${r.t.slice(0,5)}</small></div><div class="gtc"><em class="gt ${bet?'tb2':'tp2'}">${GLT[r.ty]}</em><i class="gst g-${glst(r)}">${GLSS[glst(r)]}</i></div><div class="ga"><b class="${glst(r)==='success'?cls(r.a):'zero'}">${glst(r)==='processing'?'待返回':signK(r.a)}</b><small>${glst(r)==='success'?fmtK(r.before)+' → '+fmtK(r.after):glst(r)==='failed'?'未扣款':'金额待确认'}</small></div><i class="chev"></i></div>`});
     h+='</div>';
   });
   if(rows.length)h+='<div class="end">没有更多数据</div>';
   $('.list',root).innerHTML=h;
   bindRows(root);
 }
-function glDetail(r){return [['流水号',`${r.no}<span class="cp" data-copy="${r.no}"></span>`],['时间',`${r.d.replace(/-/g,'/')} ${r.t}`],['游戏',`${r.bet.g} · ${r.bet.v}`],['类型',GLT[r.ty]],['金额',`<span class="${cls(r.a)}">${sign(r.a)}</span>`],['余额',`${fmt(r.before)} → ${fmt(r.after)}`],['关联注单',`${r.bet.id}<span class="cp" data-copy="${r.bet.id}"></span>`]]}
+function glDetail(r){return [['流水号',`${r.no}<span class="cp" data-copy="${r.no}"></span>`],['时间',`${r.d.replace(/-/g,'/')} ${r.t}`],['游戏',`${r.bet.g} · ${r.bet.v}`],['类型',GLT[r.ty]],['状态',`<span class="gsv g-${glst(r)}">${GLS[glst(r)]}</span>`],['金额',`<span class="${cls(r.a)}">${sign(r.a)}</span>`],['余额',`${fmt(r.before)} → ${fmt(r.after)}`],['关联注单',`${r.bet.id}<span class="cp" data-copy="${r.bet.id}"></span>`]]}
 /* ---------------- detail modal (overview / txn) ---------------- */
 function detailRows(r){
   const ok=isOK(r),a=amt(r),kyc=r.ty==='kyc';
