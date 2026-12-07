@@ -285,6 +285,21 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 .gli .ga{text-align:right;display:flex;flex-direction:column;gap:3px}.gli .ga b{font-size:16px;font-weight:800}.gli .ga small{font-size:11px;color:var(--muted)}
 .gli .chev{border-left:5px solid #9AA3AD;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .18s;flex:none}.tr.open .chev{transform:rotate(90deg)}
 .trx.glx{background:#F4F7FE;border-top:1px dashed #C3D0F2}
+.ol{display:flex;flex-direction:column;gap:10px}
+.ocard{background:#fff;border:1px solid #E1E8E5;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.05);cursor:pointer}
+.ocard .oh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#F2F6F4}
+.oi{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex:none}
+.oi-deposit{background:#2BB673}.oi-withdraw{background:#F0902C}.oi-bonus,.oi-angpao{background:#8B6CF0}.oi-jackpot{background:#E5484D}
+.ocard .on{flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ocard .on>b{font-size:14.5px;font-weight:700}
+.otag{font-size:10.5px;font-weight:700;color:#7C3AED;background:#F1E9FE;border:1px solid #D9C6FB;border-radius:9px;padding:0 6px}.otag.oj{color:#B45309;background:#FEF3C7;border-color:#F6D58A}
+.oc-st{font-size:10.5px;font-weight:700;border-radius:9px;padding:1px 7px;background:#E3F7EE;color:#00A868}
+.oc-st.s-failed{background:#FDECEC;color:#E5484D}.oc-st.s-processing{background:#FFF1DC;color:#E58A00}.oc-st.s-cancel,.oc-st.s-expired,.oc-st.s-cancelled{background:#EEF0F2;color:#8A9199}
+.ocard .oa{font-size:16px;font-weight:800;flex:none}
+.ob{padding:6px 12px 0}.okv{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:12.5px;padding:5px 0}.okv>span{color:var(--muted);flex:none}.okv>b{font-weight:600;color:#2A2D30;text-align:right}
+.oc{display:flex;justify-content:center;padding:2px 0 6px}.oc i{width:7px;height:7px;border-right:2px solid #9AA3AD;border-bottom:2px solid #9AA3AD;transform:rotate(45deg);transition:transform .18s;margin-top:-2px}
+.ocard.open .oc i{transform:rotate(-135deg);margin-top:4px}
+.ox{display:none;border-top:1px dashed #BFD3EA;background:#EFF6FD;padding:6px 12px 10px}.ocard.open .ox{display:block}
+.ox .btn-o{height:36px;font-size:14px;margin-top:8px}
 .trx{display:none;background:#EFF6FD;border-top:1px dashed #B9D4F0;padding:6px 14px 12px}
 .trx.on{display:block}
 .trx .kv{font-size:13px;padding:4px 0}
@@ -532,15 +547,29 @@ function renderOV(root,s){
   let h=`<div class="rsum"><div>充值<b>${fmtK(t.dep)}</b></div><div>提现<b>${fmtK(t.wd)}</b></div><div>奖励<b>${fmtK(t.rew)}</b></div><div>游戏输赢<b class="${cls(t.gw)}">${signK(t.gw)}</b></div></div>`;
   if(!rows.length)h+='<div class="empty-list">暂无记录</div>';
   groupBy(rows).forEach(([d,list])=>{
-    h+=`<div class="dt">${dlabel(d)}</div>
-    <div class="tb"><div class="tr th"><span style="width:14%">时间</span><span style="width:17%">类型</span><span style="width:17%">金额</span><span style="width:32%">余额变化</span><span style="width:20%">状态</span></div>`;
-    list.forEach(r=>{const a=amt(r),ok=isOK(r);h+=`<div class="tr" data-i="${ALL.indexOf(r)}"><span style="width:14%">${r.t}</span><span style="width:17%" class="tcol">${TYPE_CN[r.ty]}${r.bet?`<small>${r.bet.g}</small>`:r.act&&r.ty==='deposit'?actHtml(r):r.ty==='jackpot'?'<small>Jackpot</small>':r.promo&&r.ty==='bonus'?`<small>${r.promo}</small>`:''}</span><span style="width:17%" class="${ok?cls(a):'zero'}">${signK(a)}</span><span style="width:32%" class="bal">${balHtml(r)}</span><span style="width:20%" class="st s-${stOf(r)}">${STL[stOf(r)]}</span></div>`});
+    h+=`<div class="dt">${dlabel(d)}</div><div class="ol">`;
+    list.forEach(r=>{
+      const a=amt(r),ok=isOK(r),x=balOf(r);
+      const src=r.bet?['游戏',r.bet.g]:r.promo?['活动',r.promo]:r.ch?['渠道',r.ch]:null;
+      const ic=r.bet?gicon(r.bet.k,32):`<span class="oi oi-${r.ty}">${OIC[r.ty]||'账'}</span>`;
+      const tag=r.act&&r.ty==='deposit'?`<span class="otag">+${r.act.pct}%</span>`:r.ty==='jackpot'?'<span class="otag oj">Jackpot</span>':'';
+      const ex=detailRows(r).filter(([k])=>!/^(时间|游戏|活动|渠道|类型|金额|余额)/.test(k.replace(/<[^>]*>/g,'').trim()));
+      h+=`<div class="ocard" data-i="${ALL.indexOf(r)}"><div class="oh">${ic}<div class="on"><b>${TYPE_CN[r.ty]}</b>${tag}<span class="oc-st s-${stOf(r)}">${STL[stOf(r)]}</span></div><b class="oa ${ok?cls(a):'zero'}">${signK(a)}</b></div>
+      <div class="ob"><div class="okv"><span>时间</span><b>${r.d.replace(/-/g,'/')} ${r.t}</b></div>${src?`<div class="okv"><span>${src[0]}</span><b>${src[1]}</b></div>`:''}${x.d?`<div class="okv"><span>变动后余额</span><b class="${cls(x.d)}">${fmt(x.a)}</b></div><div class="okv"><span>变动前余额</span><b>${fmt(x.b)}</b></div>`:`<div class="okv"><span>余额</span><b>${fmt(x.a)}</b></div>`}</div>
+      <div class="oc"><i></i></div>
+      <div class="ox">${ex.map(([k,v])=>`<div class="okv"><span>${k}</span><b>${v}</b></div>`).join('')}${r.bet?'<div class="btn-o" data-tobet>查看注单详情</div>':''}</div></div>`;
+    });
     h+='</div>';
   });
   if(rows.length)h+='<div class="end">没有更多数据</div>';
   $('.list',root).innerHTML=h;
-  bindRows(root);
+  $$('.ocard',root).forEach(c=>{const r=ALL[+c.dataset.i];
+    c.onclick=()=>c.classList.toggle('open');
+    $$('[data-copy]',c).forEach(e=>e.onclick=ev=>{ev.stopPropagation();copy(e.dataset.copy)});
+    const tb=$('[data-tobet]',c);if(tb)tb.onclick=ev=>{ev.stopPropagation();openBet(r.bet)};
+  });
 }
+const OIC={deposit:'充',withdraw:'提',bonus:'奖',angpao:'包',jackpot:'彩'};
 /* ---------------- 交易记录：资金与账户（含状态） ---------------- */
 function renderTX(root,s){
   const rows=GL.filter(r=>inRange(r.d,s)&&(s.f==='all'||r.ty===s.f)&&(s.v==='all'||r.bet.v===s.v));
