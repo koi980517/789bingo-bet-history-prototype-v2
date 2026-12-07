@@ -448,6 +448,9 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 #bets .bsum .v{font-size:30px;margin:2px 0 7px 2px}#bets .bsum .crown{top:28px;width:64px;height:56px}
 #bets .bsum .row{padding:6px 0;border-radius:11px}#bets .bsum .row>div{font-size:12px}#bets .bsum .row b{font-size:15px;margin-top:1px}
 #txn .dt,#bets .dt{margin:10px 0 6px}
+#overview .okv.bal{margin:0 -12px;padding:7px 12px;border-bottom:none}
+#overview .okv.bal.up{background:#E4F6EC}#overview .okv.bal.dn{background:#FDE9E9}
+#overview .okv.bal.up b{color:#0A8F5A}#overview .okv.bal.dn b{color:#E5484D}
 </style>
 </head>
 <body>
@@ -694,7 +697,7 @@ function renderOV(root,s){
       const tag=r.act&&r.ty==='deposit'?`<span class="otag">+${r.act.pct}%</span>`:r.ty==='jackpot'?'<span class="otag oj">Jackpot</span>':'';
       const ex=detailRows(r).filter(([k])=>!/^(时间|游戏|活动|渠道|类型|金额|余额)/.test(k.replace(/<[^>]*>/g,'').trim()));
       h+=`<div class="ocard t-${r.ty==='withdraw'?'withdraw':(r.bet||r.ty==='gbet')?(a>0?'win':'loss'):(r.ty==='bonus'||r.ty==='angpao')?'bonus':'dep'}" data-i="${ALL.indexOf(r)}"><div class="oh">${ic}<div class="on"><b>${TYPE_CN[r.ty]}</b>${tag}<span class="oc-st s-${stOf(r)}">${STL[stOf(r)]}</span></div><b class="oa ${ok?cls(a):'zero'}">${sc(a)}</b></div>
-      <div class="ob"><div class="okv"><span>${IC.cal}时间</span><b>${r.d.replace(/-/g,'/')} ${r.t}</b></div>${src?`<div class="okv"><span>${src[0]=='游戏'?IC.game:src[0]=='活动'?IC.gift:IC.card}${src[0]}</span><b>${src[1]}</b></div>`:''}${x.d?`<div class="okv"><span>${IC.coin}变动后余额</span><b class="${cls(x.d)}">${fc(x.a)}</b></div><div class="okv"><span>${IC.coin}变动前余额</span><b>${fc(x.b)}</b></div>`:`<div class="okv"><span>${IC.coin}余额</span><b>${fc(x.a)}</b></div>`}</div>
+      <div class="ob"><div class="okv"><span>${IC.cal}时间</span><b>${r.d.replace(/-/g,'/')} ${r.t}</b></div>${src?`<div class="okv"><span>${src[0]=='游戏'?IC.game:src[0]=='活动'?IC.gift:IC.card}${src[0]}</span><b>${src[1]}</b></div>`:''}${x.d?`<div class="okv bal ${x.d>0?'up':'dn'}"><span>${IC.coin}变动后余额</span><b class="${cls(x.d)}">${x.d>0?'+':'−'} ${fc(x.a)}</b></div><div class="okv"><span>${IC.coin}变动前余额</span><b>${fc(x.b)}</b></div>`:`<div class="okv"><span>${IC.coin}余额</span><b>${fc(x.a)}</b></div>`}</div>
       <div class="oc"><i></i></div>
       <div class="ox">${ex.map(([k,v])=>`<div class="okv"><span>${k}</span><b>${v}</b></div>`).join('')}${r.bet?'<div class="btn-o" data-tobet>查看注单详情</div>':''}</div></div>`;
     });
