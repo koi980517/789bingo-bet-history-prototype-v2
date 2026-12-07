@@ -210,6 +210,29 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 .fc.on{background:var(--g-bg);border-color:var(--g);color:var(--g-d)}
 .fbtns{display:flex;gap:12px;margin-top:20px}.fbtns .btn-o,.fbtns .btn-g{height:44px;flex:1;border-radius:22px;width:auto}.fbtns .btn-g{background:var(--g)}
 /* bet detail */
+
+/* ---- 注单详情：中奖主题（参考设计稿） ---- */
+#betdetail.th-win{background:linear-gradient(180deg,#2E1578 0%,#5A2CC4 38%,#7B45E0 100%)}
+#betdetail.th-lose{background:linear-gradient(180deg,#26324D 0%,#3C4F78 45%,#566C9A 100%)}
+#betdetail.th-win .sb,#betdetail.th-lose .sb{color:#fff}
+#betdetail.th-win .nav,#betdetail.th-lose .nav{background:transparent!important;color:transparent;position:absolute;left:0;right:0;top:34px}
+#betdetail.th-win .nav .bk:before,#betdetail.th-lose .nav .bk:before{border-color:#fff}
+#betdetail.th-win .shr svg,#betdetail.th-lose .shr svg{stroke:#fff}
+#betdetail .dbody{position:relative}
+.bwh{position:relative;height:150px;margin-top:6px;background:radial-gradient(ellipse at 50% 62%,rgba(255,214,102,.5),rgba(255,214,102,0) 62%)}
+.bwh svg{position:absolute;inset:0;width:100%;height:100%}
+.th-win .hero,.th-lose .hero{position:relative;margin-top:-10px;background:linear-gradient(180deg,#fff,#F3ECFF);box-shadow:0 6px 18px rgba(30,10,90,.35);border:1.5px solid rgba(255,255,255,.7)}
+.th-lose .hero{background:linear-gradient(180deg,#fff,#EDF1F8)}
+.hero .stt{display:inline-flex;align-items:center;gap:5px}.hero .stt:before{content:'✓';width:15px;height:15px;border-radius:50%;background:#12B76A;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
+.hero .rib{position:absolute;right:-6px;top:-10px;background:linear-gradient(180deg,#FF6B6B,#D9262F);color:#fff;font-size:13px;font-weight:800;padding:3px 16px 3px 14px;border-radius:5px 5px 5px 14px;box-shadow:0 3px 6px rgba(150,20,30,.4)}
+.th-win .hero{padding-bottom:30px;align-items:flex-start}.th-win .hero .wl{margin-top:8px}.hero .coins{position:absolute;right:6px;bottom:-16px;width:72px;height:54px;pointer-events:none}
+.sec.glass{position:relative;margin-top:22px;padding:22px 16px 10px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(244,238,255,.92));border:1.5px solid rgba(255,255,255,.75);box-shadow:0 6px 18px rgba(30,10,90,.28)}
+.th-lose .sec.glass{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(236,241,250,.93))}
+.glass .gtt{position:absolute;left:12px;top:-14px;display:flex;align-items:center;gap:6px;height:30px;padding:0 16px 0 10px;border-radius:15px;background:linear-gradient(90deg,#7A3FE0,#A06CF5);color:#fff;font-weight:800;font-size:16px;box-shadow:0 3px 8px rgba(90,40,190,.45)}
+.th-lose .glass .gtt{background:linear-gradient(90deg,#4A5E8C,#6A82B4)}
+.glass .dkv{align-items:center;padding:9px 0}.glass .dkv>span{display:flex;align-items:center;gap:9px}.glass .dkv>span svg{flex:none}
+.glass .dkv b{font-weight:700;color:#23262B}
+.th-win .sec:not(.glass),.th-lose .sec:not(.glass){box-shadow:0 6px 18px rgba(30,10,90,.22)}
 #betdetail{background:#F3F5F6}
 #betdetail.on{display:flex;flex-direction:column}#betdetail>*{flex:none}
 .hero{background:#fff;margin:10px 14px 0;border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px}
@@ -688,8 +711,25 @@ function renderBets(root,s){
 /* ---------------- bet detail ---------------- */
 let curBet=null;
 function openBet(b){curBet=b;renderBet(b);stack.push('betdetail');show('betdetail')}
+
+const BI={doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',coin:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',box:'<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',chk:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l3 3 5-6"/>',tick:'<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 9v6" stroke-dasharray="1.5 2"/>'};
+const bico=(k,c='#8A7DB5',w=17)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${BI[k]}</svg>`;
+function bannerSVG(win){
+  const gold=win?['#FFF6BF','#FFCB3D','#E58E12']:['#F4F7FF','#C9D6F2','#8EA2CF'],stroke=win?'#4B1FA8':'#1F2B47';
+  let leaves='';
+  [-1,1].forEach(sd=>{for(let i=0;i<8;i++){const a=(150+i*9.5)*Math.PI/180,cx=195+sd*Math.cos(a)*-1*128,cy=82+Math.sin(a)*-1*64*-1,rot=sd*(20+i*11);leaves+=`<ellipse cx="${cx.toFixed(1)}" cy="${(cy).toFixed(1)}" rx="5" ry="13" transform="rotate(${rot} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="url(#gg)" stroke="${win?'#B8650A':'#6B7FAD'}" stroke-width=".8"/>`}});
+  const conf=[[40,30,'#FFD84D',20],[70,70,'#FF7EB6',-30],[330,40,'#FFFFFF',40],[355,85,'#FFD84D',-20],[95,22,'#FFFFFF',60],[300,18,'#FF7EB6',15],[20,100,'#FFD84D',35],[375,20,'#FFFFFF',-45],[60,120,'#FFFFFF',10],[340,120,'#FF7EB6',-35],[135,8,'#FFD84D',25],[255,10,'#FFD84D',-15]].map(([x,y,c,r])=>`<rect x="${x}" y="${y}" width="9" height="5" rx="1.5" fill="${c}" opacity=".9" transform="rotate(${r} ${x} ${y})"/>`).join('');
+  const title=win?'投注中奖':'投注结算',sub=win?'Bet Win':'Bet Settled';
+  return `<svg viewBox="0 0 390 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${gold[0]}"/><stop offset=".55" stop-color="${gold[1]}"/><stop offset="1" stop-color="${gold[2]}"/></linearGradient></defs>${win?conf:''}${leaves}
+  <path d="M168 44l6-24 11 15 10-22 10 22 11-15 6 24z" fill="url(#gg)" stroke="${win?'#B8650A':'#6B7FAD'}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="174" cy="18" r="3" fill="#fff"/><circle cx="195" cy="10" r="3.5" fill="#fff"/><circle cx="216" cy="18" r="3" fill="#fff"/>
+  <text x="195" y="92" text-anchor="middle" font-size="40" font-weight="900" font-family="PingFang SC,Noto Sans CJK SC,sans-serif" fill="url(#gg)" stroke="${stroke}" stroke-width="7" paint-order="stroke" stroke-linejoin="round" letter-spacing="2">${title}</text>
+  <text x="195" y="122" text-anchor="middle" font-size="19" font-weight="800" font-family="Georgia,serif" fill="url(#gg)" stroke="${stroke}" stroke-width="4" paint-order="stroke" letter-spacing="2">${sub}</text>
+  <path d="M112 116h46M232 116h46" stroke="url(#gg)" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+}
+const COINS='<svg class="coins" viewBox="0 0 84 62"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".6" stop-color="#FFB800"/><stop offset="1" stop-color="#E58E12"/></linearGradient></defs>'+[0,1,2,3,4].map(i=>`<g transform="translate(6 ${48-i*9})"><ellipse cx="26" cy="9" rx="25" ry="8" fill="#C77A0A"/><rect x="1" y="1" width="50" height="8" fill="#E8A010"/><ellipse cx="26" cy="1" rx="25" ry="8" fill="url(#cg)" stroke="#B8650A" stroke-width=".8"/></g>`).join('')+'<g transform="translate(46 30) rotate(-18)"><ellipse cx="18" cy="14" rx="17" ry="17" fill="#C77A0A"/><ellipse cx="16" cy="13" rx="16" ry="16" fill="url(#cg)" stroke="#B8650A" stroke-width=".8"/><ellipse cx="16" cy="13" rx="10" ry="10" fill="none" stroke="#C77A0A" stroke-width="1.2"/></g></svg>';
 function renderBet(b){
-  const w=b.pay-b.bet;let h=`<div class="hero">${gicon(b.k,64)}<div class="t"><b>${b.g}</b><span>${b.v} · ${b.c}</span><br><span class="stt">已结算</span></div><div class="wl ${cls(w)}"><small>输赢</small>${sign(w)}</div></div>`;
+  const w=b.pay-b.bet,win=w>0;const bd=$('#betdetail');bd.classList.remove('th-win','th-lose');bd.classList.add(win?'th-win':'th-lose');
+  let h=`<div class="bwh">${bannerSVG(win)}</div><div class="hero">${win?'<span class="rib">稳赢</span>':''}${gicon(b.k,64)}<div class="t"><b>${b.g}</b><span>${b.v} · ${b.c}</span><br><span class="stt">已结算</span></div><div class="wl ${cls(w)}"><small>输赢</small>${sign(w)}</div>${win?COINS:''}</div>`;
   if(b.content&&b.content.t==='bac'){
     const r=b.result;
     h+=`<div class="sec"><h4>下注内容${TBC}</h4><span class="chip">${b.content.area} <span>₱${fmt(b.bet)}</span></span><span style="font-size:12px;color:var(--muted);margin-left:10px">赔率 ${b.content.odds}</span></div>
@@ -702,7 +742,7 @@ function renderBet(b){
     <div class="sec"><h4>捕获结果${TBC}</h4>${b.result.list.map(([n,m,c,p])=>`<div class="ct"><span>${n}</span><em>${m} × ${c}</em><b>${fmt(p)}</b></div>`).join('')}<div class="res"><span>派彩合计</span><b style="color:var(--g)">₱${fmt(b.pay)}</b></div></div>`;
   }
   const info=[['注单号',`${b.id}<span class="cp" data-copy="${b.id}"></span>`],['投注额 / 有效投注',`${fmt(b.bet)} / ${fmt(b.valid)}`],['派彩',fmt(b.pay)],['余额变化',`${fmt(b.before)} → ${fmt(b.after)}`],['投注时间',`${b.d} ${b.bt}`],['结算时间',`${b.d} ${b.st}`]];
-  h+=`<div class="sec"><h4>注单信息</h4>${info.map(([k,v])=>`<div class="dkv"><span>${k}</span><b>${v}</b></div>`).join('')}</div><div class="spacer"></div>`;
+  const IK=['doc','coin','box','trend','clock','chk'];h+=`<div class="sec glass"><div class="gtt">${bico('tick','#fff',18)}注单详情</div>${info.map(([k,v],i)=>`<div class="dkv"><span>${bico(IK[i])}${k}</span><b>${v}</b></div>`).join('')}</div><div class="spacer"></div>`;
   $('#betdetail .dbody').innerHTML=h;
   $$('#betdetail [data-copy]').forEach(c=>c.onclick=()=>copy(c.dataset.copy));
 }
