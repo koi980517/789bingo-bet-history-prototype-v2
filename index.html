@@ -163,8 +163,8 @@ body{background:#1F2329;display:flex;align-items:center;justify-content:center;h
 .tabbar .mid{position:relative}.tabbar .mid .bub{position:absolute;top:-34px;width:54px;height:54px;border-radius:50%;background:linear-gradient(#FF6B5E,#E2262E);border:3px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(226,38,46,.35)}
 
 /* ========== bet history ========== */
-.bsum{margin-top:12px;background:#F4777B;color:#fff;border-radius:14px;padding:13px 16px 12px}
-.bsum .l{font-size:12px;opacity:.9}.bsum .v{font-size:28px;font-weight:800;margin:1px 0 8px}
+.bsum{position:relative;margin-top:12px;background:#F4777B;color:#fff;border-radius:14px;padding:13px 16px 12px}
+.bsum .dr{position:absolute;top:13px;right:16px;font-size:12.5px;opacity:.95;font-weight:600}.bsum .l{font-size:12px;opacity:.9}.bsum .v{font-size:28px;font-weight:800;margin:1px 0 8px}
 .bsum .row{display:flex;gap:24px;font-size:12px;opacity:.95}.bsum .row b{display:block;font-size:15px;margin-top:1px}
 .bdh{display:flex;justify-content:space-between;align-items:baseline;padding:16px 4px 8px;font-size:14.5px;color:var(--muted)}
 .bdh b{font-size:17px;color:var(--txt)}
@@ -671,7 +671,7 @@ $('#mask').addEventListener('click',e=>{if(e.target.id==='mask'&&C){$('#'+C.id+'
 function renderBets(root,s){
   const rows=BETS.filter(b=>inRange(b.d,s)&&(s.f==='all'||b.v===s.f));
   const tb=rows.reduce((a,b)=>a+b.bet,0),tv=rows.reduce((a,b)=>a+b.valid,0),tw=rows.reduce((a,b)=>a+b.pay-b.bet,0);
-  let h=`<div class="bsum"><div class="l">总输赢</div><div class="v">${tw>=0?'+':'-'}₱${fmt(Math.abs(tw))}</div><div class="row"><div>注单数<b>${rows.length}</b></div><div>投注额<b>₱${fmt(tb)}</b></div><div>有效投注<b>₱${fmt(tv)}</b></div></div></div>`;
+  let h=`<div class="bsum"><span class="dr">${s.from.replace(/-/g,'/')} – ${s.to.replace(/-/g,'/')}</span><div class="l">总输赢</div><div class="v">${tw>=0?'+':'-'}₱${fmt(Math.abs(tw))}</div><div class="row"><div>注单数<b>${rows.length}</b></div><div>投注额<b>₱${fmt(tb)}</b></div><div>有效投注<b>₱${fmt(tv)}</b></div></div></div>`;
   if(!rows.length)h+='<div class="empty-list">暂无投注记录</div>';
   groupBy(rows).forEach(([d,list])=>{
     const w=list.reduce((a,b)=>a+b.pay-b.bet,0);
