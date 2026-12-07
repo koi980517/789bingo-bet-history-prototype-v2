@@ -543,6 +543,15 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 .ipt .rng{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #overview .ipt,#txn .ipt,#bets .ipt{flex:1.45 1 0;min-width:0}
 @media (max-width:400px){#overview .ipt,#txn .ipt,#bets .ipt{flex:1.8 1 0;font-size:12px;padding:0 9px;gap:5px}#overview .ipt:after,#txn .ipt:after,#bets .ipt:after{display:none}#overview .sel,#txn .sel,#bets .sel{padding:0 10px;gap:5px}#overview .sel:after,#txn .sel:after,#bets .sel:after{display:none}}#overview .sel .sv,#txn .sel .sv,#bets .sel .sv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 去掉胶囊内 icon，日期完整显示 */
+#overview .ipt .cal-ic,#txn .ipt .cal-ic,#bets .ipt .cal-ic{display:none}
+#overview .sel .fi,#txn .sel .fi,#bets .sel .fi{display:none}
+#overview .ipt:after,#txn .ipt:after,#bets .ipt:after,#overview .sel:after,#txn .sel:after,#bets .sel:after{display:none}
+#overview .ipt,#txn .ipt,#bets .ipt{flex:1.7 1 0;justify-content:center;padding:0 8px}
+#overview .ipt .rng,#txn .ipt .rng,#bets .ipt .rng{flex:none;overflow:visible;text-overflow:clip;text-align:center}
+#overview .sel,#txn .sel,#bets .sel{justify-content:center;padding:0 8px}
+#overview .sel .sv,#txn .sel .sv,#bets .sel .sv{flex:none}
+@media (max-width:400px){#overview .ipt,#txn .ipt,#bets .ipt{font-size:12.5px}}
 </style>
 </head>
 <body>
