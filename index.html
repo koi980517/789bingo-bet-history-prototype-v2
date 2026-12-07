@@ -81,8 +81,8 @@ body{background:#1F2329;display:flex;align-items:center;justify-content:center;h
 .cal .ch2{display:flex;align-items:center;justify-content:center;position:relative;font-weight:700;font-size:17px}
 .cal .ch2 .x{position:absolute;right:0;top:1px;width:22px;height:22px;cursor:pointer;background:linear-gradient(45deg,transparent 46%,#6B7280 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#6B7280 46% 54%,transparent 54%)}
 .cal h5{font-size:14px;font-weight:700;margin:16px 0 10px}
-.cal .qk{display:flex;gap:10px}
-.cal .qk span{padding:7px 18px;border-radius:18px;background:#F3F5F6;font-size:13.5px;font-weight:600;color:var(--sub);border:1px solid transparent;cursor:pointer}
+.cal .qk{display:flex;gap:8px}
+.cal .qk span{padding:7px 15px;border-radius:18px;background:#F3F5F6;font-size:13.5px;font-weight:600;color:var(--sub);border:1px solid transparent;cursor:pointer}
 .cal .qk span.on{background:#E5484D;border-color:#E5484D;color:#fff}
 .cal .mh{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .cal .mh b{font-size:21px;font-weight:800}
@@ -197,11 +197,11 @@ body{background:#1F2329;display:flex;align-items:center;justify-content:center;h
 .tr.open .st:after{transform:rotate(90deg)}
 /* v2: 充值活动返现比例 */
 .tr>span.acol{flex-direction:column}
-.act{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:2px}
+.ipt.act{flex-direction:row;margin-top:0}small.act{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:2px}
 .act i{font-style:normal;font-size:10px;font-weight:700;color:#7C3AED;background:#F3EEFF;border:1px solid #DDD0FF;border-radius:8px;padding:0 5px;line-height:14px}
 .act em{font-style:normal;font-size:9.5px;color:var(--muted);white-space:nowrap}
 /* v2: 充值活动标签放在类型「充值」下方 */
-.tcol .act{display:block;margin-top:2px}
+.tcol small.act{display:block;margin-top:2px}
 /* v2: 余额变化（变动前 → 变动后） */
 .tr>span.bal{flex-direction:row;flex-wrap:nowrap;white-space:nowrap;gap:3px;font-size:13px}.bal small{font-size:13px;color:var(--muted)}.bal i{font-style:normal;color:var(--muted);font-size:12px}.bal b{font-weight:700;font-size:13px}
 /* v2: 筛选面板 + 状态色 */
@@ -713,7 +713,7 @@ const OIC={deposit:'充',withdraw:'提',bonus:'奖',angpao:'包',jackpot:'彩'};
 function renderTX(root,s){
   const rows=GL.filter(r=>inRange(r.d,s)&&(s.f==='all'||r.ty===s.f)&&(s.v==='all'||r.bet.v===s.v));
   const tb=+rows.filter(r=>r.ty==='gbet').reduce((x,r)=>x-r.a,0).toFixed(2),tp=+rows.filter(r=>r.ty==='gpay').reduce((x,r)=>x+r.a,0).toFixed(2),net=+(tp-tb).toFixed(2);
-  let h=`<div class="gsum"><div><small>投注</small><b>${fmtK(tb)}</b></div><div><small>派彩</small><b>${fmtK(tp)}</b></div><div><small>净输赢</small><b>${signK(net)}</b></div></div>`;
+  let h='';
   if(!rows.length)h+='<div class="empty-list">暂无记录</div>';
   groupBy(rows).forEach(([d,list])=>{
     const db=+list.filter(r=>r.ty==='gbet').reduce((x,r)=>x-r.a,0).toFixed(2),dp=+list.filter(r=>r.ty==='gpay').reduce((x,r)=>x+r.a,0).toFixed(2);
@@ -781,8 +781,8 @@ function drawCal(){
   const mm=String(C.m+1).padStart(2,'0');
   const minM=s.min.slice(0,7),maxM=TODAY.slice(0,7),cur=`${C.y}-${mm}`;
   const e0=C.e||C.s, len=Math.round((Date.UTC(+e0.slice(0,4),+e0.slice(5,7)-1,+e0.slice(8))-Date.UTC(+C.s.slice(0,4),+C.s.slice(5,7)-1,+C.s.slice(8)))/864e5)+1;
-  const qk=[[1,'今天'],[3,'3 天'],[7,'7 天']];
-  let h=`<div class="modal cal"><div class="ch2">选择日期范围<span class="x"></span></div><h5>查看记录</h5><div class="qk">${qk.map(([n,l])=>`<span data-n="${n}" class="${e0===TODAY&&len===n&&!C.picking?'on':''}">${l}</span>`).join('')}</div>
+  const qk=[[1,'今天'],[-1,'昨天'],[3,'3 天'],[7,'7 天']];
+  let h=`<div class="modal cal"><div class="ch2">选择日期范围<span class="x"></span></div><h5>查看记录</h5><div class="qk">${qk.map(([n,l])=>`<span data-n="${n}" class="${(n<0?(e0===addD(TODAY,-1)&&len===1):(e0===TODAY&&len===n))&&!C.picking?'on':''}">${l}</span>`).join('')}</div>
   <div class="mh"><b>${C.y}年${C.m+1}月</b><span class="nv"><span class="pv${cur<=minM?' dis':''}"></span><span class="nx${cur>=maxM?' dis':''}"></span></span></div><div class="gr">`;
   '日一二三四五六'.split('').forEach(w=>h+=`<div class="wk">${w}</div>`);
   for(let i=0;i<pad;i++)h+='<div></div>';
@@ -797,7 +797,7 @@ function drawCal(){
   const m=$('#mask');m.innerHTML=h;
   const close=()=>{$('#'+C.id+' .ipt').classList.remove('act');C=null;closeModal()};
   $('.x',m).onclick=close;
-  $$('.qk span',m).forEach(el=>el.onclick=()=>{const n=+el.dataset.n;C.e=TODAY;C.s=addD(TODAY,-(n-1));if(C.s<s.min)C.s=s.min;C.picking=false;C.y=+TODAY.slice(0,4);C.m=+TODAY.slice(5,7)-1;drawCal()});
+  $$('.qk span',m).forEach(el=>el.onclick=()=>{const n=+el.dataset.n;if(n<0){C.e=C.s=addD(TODAY,-1)}else{C.e=TODAY;C.s=addD(TODAY,-(n-1))}if(C.s<s.min)C.s=s.min;C.picking=false;C.y=+TODAY.slice(0,4);C.m=+TODAY.slice(5,7)-1;drawCal()});
   $('.pv',m).onclick=()=>{if(cur>minM){C.m--;if(C.m<0){C.m=11;C.y--}drawCal()}};
   $('.nx',m).onclick=()=>{if(cur<maxM){C.m++;if(C.m>11){C.m=0;C.y++}drawCal()}};
   $$('.d:not(.x)',m).forEach(el=>el.onclick=()=>{const d=el.dataset.d;
