@@ -487,6 +487,23 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 .bft b{display:block;font-size:17px;font-weight:800;color:var(--txt)}
 .bft.up{background:#EAF7F0}.bft.dn{background:#FDEEEE}
 .bft .df b{font-size:19px}
+/* 分享页 按新稿 */
+#download.th-win{background:radial-gradient(ellipse at 50% 18%,#8A55F0 0%,#5A2CC4 42%,#2E1578 100%)}
+#download .bcard{border:2px solid #FFD97A;background:linear-gradient(180deg,#FFFFFF,#FFF7E3);box-shadow:0 0 20px rgba(255,200,90,.6),0 8px 22px rgba(30,10,90,.35);border-radius:18px;padding:14px 14px 10px;overflow:visible}
+#download .bcard .top{gap:10px;padding-top:6px}
+#download .bcard .top .t b{font-size:17px}
+#download .bcard .top .t span{font-size:12px;display:block}
+#download .bcard .stc{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:11.5px;font-weight:700;color:#12A05F;background:#E3F7EC;border:1px solid #BFE8D0;border-radius:10px;padding:1px 8px 1px 5px;margin-top:4px}
+#download .bcard .mul{font-size:36px;font-style:italic;background:linear-gradient(90deg,#4B2BD8,#7A3CF0);-webkit-background-clip:text;position:relative;z-index:1}
+#download .bcard .mul small{font-style:normal;font-size:11.5px}
+#download .bcard .coins{position:absolute;right:-2px;top:34px;width:44px;height:33px;pointer-events:none}#download .bcard .mul{margin-right:30px}
+#download .bcard .nums{background:#fff;border:1px solid #EEE8F7;border-radius:12px;padding:6px 4px;margin:12px 0 8px;gap:4px}
+#download .bcard .nums div{border:none;padding:4px 2px;border-radius:9px}
+#download .bcard .nums small{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px}
+#download .bcard .nums b{font-size:16px;margin-top:3px}
+#download .bcard .nums .pl.win{background:#E4F6EC}#download .bcard .nums .pl.loss{background:#FDEBEB}
+#download .bcard .meta{font-size:11px;align-items:center}#download .bcard .meta .cpi{display:inline-flex;vertical-align:-2px;margin-left:5px}
+#download .pcrop{width:282px}
 </style>
 </head>
 <body>
@@ -919,9 +936,9 @@ function closeSheet(){const m=$('#mask');m.style.padding='';closeModal()}
 function openDownload(b){
   const w=b.pay-b.bet, mul=b.bet?b.pay/b.bet:0;
   const dl=$('#download');dl.classList.remove('th-win','th-lose');dl.classList.add(w>0?'th-win':'th-lose');$('#dlban').innerHTML=bannerSVG(w>0);
-  $('#bcard').innerHTML=`${w>0?'<span class="rib">稳赢</span>':''}<div class="top">${gicon(b.k,40)}<div class="t"><b>${b.g}</b><span>${b.v} · ${b.c}</span></div><div class="mul"><small>倍数</small>${mul.toFixed(2)}x</div></div>
-  <div class="nums"><div>投注额<b>₱${fmt(b.bet)}</b></div><div>派彩<b>₱${fmt(b.pay)}</b></div><div>盈亏<b class="${cls(w)}">${w>=0?'+':'-'}₱${fmt(Math.abs(w))}</b></div></div>
-  <div class="meta"><span>注单号 ${b.id}</span><span>${b.d} ${b.bt}</span></div>`;
+  $('#bcard').innerHTML=`${w>0?'<span class="rib">稳赢</span>':''}<div class="top">${gicon(b.k,52)}<div class="t"><b>${b.g}</b><span>${b.v} · ${b.c}</span><em class="stc">${bico('chk','#12A05F',13)}已结算</em></div><div class="mul"><small>倍数</small>${mul.toFixed(2)}x</div>${w>0?COINS:''}</div>
+  <div class="nums"><div><small>${bico('box','#8A7DB5',15)}投注额</small><b>₱${fmt(b.bet)}</b></div><div><small>${bico('coin','#8A7DB5',15)}派彩</small><b>₱${fmt(b.pay)}</b></div><div class="pl ${cls(w)}"><small>${bico('trend',w>0?'#12A05F':'#E5484D',15)}盈亏</small><b class="${cls(w)}">${w>=0?'+':'-'}₱${fmt(Math.abs(w))}</b></div></div>
+  <div class="meta"><span>注单号 ${b.id}<i class="cpi">${bico('doc','#12A05F',13)}</i></span><span>${b.d} ${b.bt}</span></div>`;
   stack.push('download');show('download');
 }
 $('#playAgain').onclick=()=>toast('将跳转至游戏 '+(curBet?curBet.g:''));
