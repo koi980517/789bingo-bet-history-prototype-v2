@@ -281,8 +281,8 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 .tr.gli:not(.th)+.tr{border-top:1px solid #EDF0F5}
 .gli .gm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}.gli .gm b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gli .gm small{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.gt{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:9px}.gt.tb2{background:#FDECEC;color:#E5484D}.gt.tp2{background:#E3F7EE;color:#00A868}
-.gli .ga{text-align:right;display:flex;flex-direction:column;gap:3px}.gli .ga b{font-size:16px;font-weight:800}.gli .ga small{font-size:11px;color:var(--muted)}
+.gtc{flex:none;width:52px;display:flex;justify-content:center}.gt{font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px}.gt.tb2{background:#FDECEC;color:#E5484D}.gt.tp2{background:#E3F7EE;color:#00A868}
+.gli .ga{width:92px;flex:none;text-align:right;display:flex;flex-direction:column;gap:3px}.gli .ga b{font-size:16px;font-weight:800}.gli .ga small{font-size:11px;color:var(--muted)}
 .gli .chev{border-left:5px solid #9AA3AD;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .18s;flex:none}.tr.open .chev{transform:rotate(90deg)}
 .trx.glx{background:#F4F7FE;border-top:1px dashed #C3D0F2}
 .ol{display:flex;flex-direction:column;gap:10px}
@@ -579,7 +579,7 @@ function renderTX(root,s){
   groupBy(rows).forEach(([d,list])=>{
     const db=+list.filter(r=>r.ty==='gbet').reduce((x,r)=>x-r.a,0).toFixed(2),dp=+list.filter(r=>r.ty==='gpay').reduce((x,r)=>x+r.a,0).toFixed(2);
     h+=`<div class="dt gld">${dlabel(d)}<span>${list.length} 条 · 投注 ${fmtK(db)} · 派彩 ${fmtK(dp)}</span></div><div class="tb glb">`;
-    list.forEach(r=>{const bet=r.ty==='gbet';h+=`<div class="tr gli" data-g="${GL.indexOf(r)}">${gicon(r.bet.k,38)}<div class="gm"><b>${r.bet.g}</b><small><em class="gt ${bet?'tb2':'tp2'}">${GLT[r.ty]}</em>${r.bet.v} · ${r.t.slice(0,5)}</small></div><div class="ga"><b class="${cls(r.a)}">${signK(r.a)}</b><small>${fmtK(r.before)} → ${fmtK(r.after)}</small></div><i class="chev"></i></div>`});
+    list.forEach(r=>{const bet=r.ty==='gbet';h+=`<div class="tr gli" data-g="${GL.indexOf(r)}">${gicon(r.bet.k,38)}<div class="gm"><b>${r.bet.g}</b><small>${r.bet.v} · ${r.t.slice(0,5)}</small></div><div class="gtc"><em class="gt ${bet?'tb2':'tp2'}">${GLT[r.ty]}</em></div><div class="ga"><b class="${cls(r.a)}">${signK(r.a)}</b><small>${fmtK(r.before)} → ${fmtK(r.after)}</small></div><i class="chev"></i></div>`});
     h+='</div>';
   });
   if(rows.length)h+='<div class="end">没有更多数据</div>';
