@@ -288,14 +288,14 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
 .ol{display:flex;flex-direction:column;gap:10px}
 .ocard{background:#fff;border:1px solid #E1E8E5;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.05);cursor:pointer}
 .ocard .oh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#F2F6F4}
-.oi{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex:none}
+.oi{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;flex:none}
 .oi-deposit{background:#2BB673}.oi-withdraw{background:#F0902C}.oi-bonus,.oi-angpao{background:#8B6CF0}.oi-jackpot{background:#E5484D}
-.ocard .on{flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ocard .on>b{font-size:14.5px;font-weight:700}
-.otag{font-size:10.5px;font-weight:700;color:#7C3AED;background:#F1E9FE;border:1px solid #D9C6FB;border-radius:9px;padding:0 6px}.otag.oj{color:#B45309;background:#FEF3C7;border-color:#F6D58A}
-.oc-st{font-size:10.5px;font-weight:700;border-radius:9px;padding:1px 7px;background:#E3F7EE;color:#00A868}
+.ocard .on{flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ocard .on>b{font-size:16.5px;font-weight:700}
+.otag{font-size:12px;font-weight:700;color:#7C3AED;background:#F1E9FE;border:1px solid #D9C6FB;border-radius:9px;padding:0 6px}.otag.oj{color:#B45309;background:#FEF3C7;border-color:#F6D58A}
+.oc-st{font-size:12px;font-weight:700;border-radius:9px;padding:1px 7px;background:#E3F7EE;color:#00A868}
 .oc-st.s-failed{background:#FDECEC;color:#E5484D}.oc-st.s-processing{background:#FFF1DC;color:#E58A00}.oc-st.s-cancel,.oc-st.s-expired,.oc-st.s-cancelled{background:#EEF0F2;color:#8A9199}
-.ocard .oa{font-size:16px;font-weight:800;flex:none}
-.ob{padding:6px 12px 0}.okv{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:12.5px;padding:5px 0}.okv>span{color:var(--muted);flex:none}.okv>b{font-weight:600;color:#2A2D30;text-align:right}
+.ocard .oa{font-size:18px;font-weight:800;flex:none}
+.ob{padding:6px 12px 0}.okv{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:14.5px;padding:5px 0}.okv>span{color:var(--muted);flex:none}.okv>b{font-weight:600;color:#2A2D30;text-align:right}
 .oc{display:flex;justify-content:center;padding:2px 0 6px}.oc i{width:7px;height:7px;border-right:2px solid #9AA3AD;border-bottom:2px solid #9AA3AD;transform:rotate(45deg);transition:transform .18s;margin-top:-2px}
 .ocard.open .oc i{transform:rotate(-135deg);margin-top:4px}
 .ox{display:none;border-top:1px dashed #BFD3EA;background:#EFF6FD;padding:6px 12px 10px}.ocard.open .ox{display:block}
@@ -551,7 +551,7 @@ function renderOV(root,s){
     list.forEach(r=>{
       const a=amt(r),ok=isOK(r),x=balOf(r);
       const src=r.bet?['游戏',r.bet.g]:r.promo?['活动',r.promo]:r.ch?['渠道',r.ch]:null;
-      const ic=r.bet?gicon(r.bet.k,32):`<span class="oi oi-${r.ty}">${OIC[r.ty]||'账'}</span>`;
+      const ic=r.bet?gicon(r.bet.k,34):`<span class="oi oi-${r.ty}">${OIC[r.ty]||'账'}</span>`;
       const tag=r.act&&r.ty==='deposit'?`<span class="otag">+${r.act.pct}%</span>`:r.ty==='jackpot'?'<span class="otag oj">Jackpot</span>':'';
       const ex=detailRows(r).filter(([k])=>!/^(时间|游戏|活动|渠道|类型|金额|余额)/.test(k.replace(/<[^>]*>/g,'').trim()));
       h+=`<div class="ocard" data-i="${ALL.indexOf(r)}"><div class="oh">${ic}<div class="on"><b>${TYPE_CN[r.ty]}</b>${tag}<span class="oc-st s-${stOf(r)}">${STL[stOf(r)]}</span></div><b class="oa ${ok?cls(a):'zero'}">${signK(a)}</b></div>
