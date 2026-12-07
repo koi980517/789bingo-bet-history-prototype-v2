@@ -359,6 +359,36 @@ span.s-failed{color:var(--loss)}span.s-processing,span.s-verifying{color:#F59E0B
   .screen{padding-top:env(safe-area-inset-top)}
   #account{padding-top:0}
 }
+/* v2: 总览 按新稿 */
+#overview{background:linear-gradient(180deg,#fff 0,#EEF4FC 60%)}
+#overview .ipt{border:none;border-radius:24px;box-shadow:0 2px 10px rgba(30,60,120,.10);justify-content:flex-start;gap:10px;padding:0 16px;height:48px}
+#overview .ipt .cal-ic{order:-1;border-color:#2BB673}#overview .ipt .cal-ic:before{border-color:#2BB673}#overview .ipt .cal-ic:after{background:#2BB673;box-shadow:4px 0 #2BB673,8px 0 #2BB673,0 4px #2BB673,4px 4px #2BB673,8px 4px #2BB673}
+#overview .ipt .rng{flex:1;text-align:center}
+#overview .ipt:after,#overview .sel:after{content:'';width:8px;height:8px;border-right:1.8px solid #9AA0A6;border-bottom:1.8px solid #9AA0A6;transform:rotate(45deg) translateY(-2px);flex:none;margin-left:4px}
+#overview .sel{border:none;border-radius:24px;box-shadow:0 2px 10px rgba(30,60,120,.10);justify-content:flex-start;gap:10px;height:48px;padding:0 16px}
+#overview .sel .fi{order:-1}#overview .sel .fi svg{stroke:#2BB673}#overview .sel .ch{display:none}
+#overview .sel .sv{flex:1}
+#overview .sel-wrap.open .sel:after{transform:rotate(-135deg)}
+#overview .rsum2{margin-top:12px;border-radius:18px;background:linear-gradient(135deg,#27B979,#12A06A 60%,#0E9C77);padding:14px 12px 12px;position:relative;overflow:hidden;box-shadow:0 6px 16px rgba(18,160,106,.28)}
+.rsum2 .wave{position:absolute;right:0;top:6px;width:62%;height:96px;opacity:.9}
+.rsum2 .hl{color:rgba(255,255,255,.92);font-size:14px;font-weight:600;padding-left:4px;position:relative}
+.rsum2 .hv{color:#fff;font-size:44px;font-weight:800;line-height:1.15;padding:2px 4px 12px;position:relative;letter-spacing:-.5px}
+.rsum2 .hp{background:#fff;border-radius:14px;display:flex;position:relative;padding:10px 4px}
+.rsum2 .hp>div{flex:1;display:flex;align-items:center;gap:6px;padding:0 6px;border-right:1px solid #EDF0F2;min-width:0}.rsum2 .hp>div:last-child{border:none}
+.rsum2 .hi{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.rsum2 .hp small{display:block;font-size:12.5px;color:#6B737B;font-weight:600}.rsum2 .hp b{display:block;font-size:16.5px;font-weight:800;line-height:1.2}
+#overview .ol{background:#EEF0F3;border-radius:14px;padding:8px;gap:8px}
+#overview .dt{margin:16px 0 8px;font-size:15px;font-weight:800}
+#overview .ocard{border:none;box-shadow:none;border-radius:12px}
+#overview .ocard .oh{background:#EAF7F0}#overview .ocard.t-withdraw .oh{background:#FFF1E0}#overview .ocard.t-loss .oh{background:#FDECEC}#overview .ocard.t-win .oh{background:#E6F7EE}#overview .ocard.t-bonus .oh{background:#F1EAFE}
+#overview .ocard .oa{font-size:19px}
+#overview .ob{padding:4px 12px 0}
+#overview .okv{border-bottom:1px solid #F0F2F4;padding:7px 0;align-items:center}#overview .okv:last-child{border:none}
+#overview .okv>span{display:flex;align-items:center;gap:6px}
+#overview .okv>span svg{width:15px;height:15px;stroke:#9AA3AD;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#download{overflow:hidden}
+#download .dlimg{padding-bottom:10px}#download .dlimg .bwh{height:122px;margin-top:2px}
+#download .pcrop{width:296px;margin-left:auto;margin-right:auto;margin-top:12px}#download .pcrop.b{margin-top:10px}
 </style>
 </head>
 <body>
@@ -591,7 +621,10 @@ const sums=list=>{const ok=list.filter(isOK),f=t=>+ok.filter(t).reduce((a,r)=>a+
 function renderOV(root,s){
   const rows=ALL.filter(r=>r.ty!=='kyc'&&inRange(r.d,s)&&(s.f==='all'||OVT(r)===s.f)&&(s.st==='all'||stOf(r)===s.st));
   const t=sums(rows);
-  let h=`<div class="rsum"><div>充值<b>${fmtK(t.dep)}</b></div><div>提现<b>${fmtK(t.wd)}</b></div><div>奖励<b>${fmtK(t.rew)}</b></div><div>游戏输赢<b class="${cls(t.gw)}">${signK(t.gw)}</b></div></div>`;
+  const fc=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),sc=n=>n>0?'+'+fc(n):fc(n);
+  const IC={cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',card:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg>',game:'<svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18 13.5h.01"/></svg>',gift:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-3-5 0M12 9c2-4 6-3 5 0"/></svg>',coin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg>'};
+  const hi=(bg,svg)=>`<span class="hi" style="background:${bg}">${svg}</span>`;
+  let h=`<div class="rsum2"><svg class="wave" viewBox="0 0 200 96" preserveAspectRatio="none"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 70 C20 40 35 78 55 52 S95 20 115 50 S160 30 200 8 V96 H0Z" fill="url(#wg)"/><path d="M0 70 C20 40 35 78 55 52 S95 20 115 50 S160 30 200 8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/></svg><div class="hl">游戏输赢 ⓘ</div><div class="hv">${t.gw>0?'+':''}${fc(t.gw)}</div><div class="hp"><div>${hi('#DDF5E8','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#12A06A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18"/></svg>')}<span><small>充值</small><b style="color:#0A8F5A">${fmtK(t.dep)}</b></span></div><div>${hi('#FFE9CF','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#E07B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg>')}<span><small>提现</small><b style="color:#E07B00">${fmtK(t.wd)}</b></span></div><div>${hi('#EBE0FD','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-3-5 0M12 9c2-4 6-3 5 0"/></svg>')}<span><small>奖励</small><b style="color:#7C3AED">${fmtK(t.rew)}</b></span></div></div></div>`;
   if(!rows.length)h+='<div class="empty-list">暂无记录</div>';
   groupBy(rows).forEach(([d,list])=>{
     h+=`<div class="dt">${dlabel(d)}</div><div class="ol">`;
@@ -601,8 +634,8 @@ function renderOV(root,s){
       const ic=r.bet?gicon(r.bet.k,34):`<span class="oi oi-${r.ty}">${OIC[r.ty]||'账'}</span>`;
       const tag=r.act&&r.ty==='deposit'?`<span class="otag">+${r.act.pct}%</span>`:r.ty==='jackpot'?'<span class="otag oj">Jackpot</span>':'';
       const ex=detailRows(r).filter(([k])=>!/^(时间|游戏|活动|渠道|类型|金额|余额)/.test(k.replace(/<[^>]*>/g,'').trim()));
-      h+=`<div class="ocard" data-i="${ALL.indexOf(r)}"><div class="oh">${ic}<div class="on"><b>${TYPE_CN[r.ty]}</b>${tag}<span class="oc-st s-${stOf(r)}">${STL[stOf(r)]}</span></div><b class="oa ${ok?cls(a):'zero'}">${signK(a)}</b></div>
-      <div class="ob"><div class="okv"><span>时间</span><b>${r.d.replace(/-/g,'/')} ${r.t}</b></div>${src?`<div class="okv"><span>${src[0]}</span><b>${src[1]}</b></div>`:''}${x.d?`<div class="okv"><span>变动后余额</span><b class="${cls(x.d)}">${fmt(x.a)}</b></div><div class="okv"><span>变动前余额</span><b>${fmt(x.b)}</b></div>`:`<div class="okv"><span>余额</span><b>${fmt(x.a)}</b></div>`}</div>
+      h+=`<div class="ocard t-${r.ty==='withdraw'?'withdraw':(r.bet||r.ty==='gbet')?(a>0?'win':'loss'):(r.ty==='bonus'||r.ty==='angpao')?'bonus':'dep'}" data-i="${ALL.indexOf(r)}"><div class="oh">${ic}<div class="on"><b>${TYPE_CN[r.ty]}</b>${tag}<span class="oc-st s-${stOf(r)}">${STL[stOf(r)]}</span></div><b class="oa ${ok?cls(a):'zero'}">${sc(a)}</b></div>
+      <div class="ob"><div class="okv"><span>${IC.cal}时间</span><b>${r.d.replace(/-/g,'/')} ${r.t}</b></div>${src?`<div class="okv"><span>${src[0]=='游戏'?IC.game:src[0]=='活动'?IC.gift:IC.card}${src[0]}</span><b>${src[1]}</b></div>`:''}${x.d?`<div class="okv"><span>${IC.coin}变动后余额</span><b class="${cls(x.d)}">${fc(x.a)}</b></div><div class="okv"><span>${IC.coin}变动前余额</span><b>${fc(x.b)}</b></div>`:`<div class="okv"><span>${IC.coin}余额</span><b>${fc(x.a)}</b></div>`}</div>
       <div class="oc"><i></i></div>
       <div class="ox">${ex.map(([k,v])=>`<div class="okv"><span>${k}</span><b>${v}</b></div>`).join('')}${r.bet?'<div class="btn-o" data-tobet>查看注单详情</div>':''}</div></div>`;
     });
